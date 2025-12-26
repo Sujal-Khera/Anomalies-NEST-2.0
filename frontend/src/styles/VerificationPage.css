@@ -1,0 +1,283 @@
+.verification-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.verification-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 700px;
+  width: 100%;
+  overflow: hidden;
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.brand-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 40px 30px;
+  text-align: center;
+}
+
+.logo-placeholder {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin-bottom: 10px;
+}
+
+.brand-header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.case-reference {
+  background: #f0f4ff;
+  padding: 24px 30px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.case-id {
+  font-size: 28px;
+  font-weight: 800;
+  color: #667eea;
+  margin-bottom: 8px;
+}
+
+.case-subtitle {
+  font-size: 16px;
+  color: #6b7280;
+}
+
+.purpose-section {
+  padding: 30px;
+}
+
+.purpose-section h2 {
+  font-size: 22px;
+  color: #1f2937;
+  margin-bottom: 16px;
+}
+
+.purpose-text {
+  font-size: 16px;
+  color: #4b5563;
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+
+.info-box {
+  padding: 20px;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+
+.info-box h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.info-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.info-box li {
+  padding: 6px 0;
+  font-size: 15px;
+}
+
+.known-info {
+  background: #fff9e6;
+  border-left: 4px solid #f59e0b;
+}
+
+.known-info li::before {
+  content: "✓ ";
+  color: #10b981;
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.missing-info {
+  background: #e0f2fe;
+  border-left: 4px solid #0284c7;
+}
+
+.missing-info li::before {
+  content: "→ ";
+  color: #0284c7;
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.trust-section {
+  padding: 30px;
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.trust-badge {
+  display: flex;
+  align-items: center;
+  background: #ecfdf5;
+  border: 2px solid #10b981;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.badge-icon {
+  font-size: 36px;
+  color: #10b981;
+  margin-right: 16px;
+}
+
+.badge-content strong {
+  display: block;
+  font-size: 18px;
+  color: #065f46;
+  margin-bottom: 4px;
+}
+
+.badge-content p {
+  font-size: 14px;
+  color: #047857;
+  margin: 0;
+}
+
+.verification-contact {
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.verification-contact strong {
+  color: #1f2937;
+  font-size: 18px;
+}
+
+.hours {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.consent-section {
+  padding: 30px;
+}
+
+.consent-label {
+  display: flex;
+  align-items: flex-start;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.consent-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.privacy-link {
+  color: #667eea;
+  text-decoration: underline;
+  margin-left: 4px;
+}
+
+.action-section {
+  padding: 30px;
+  text-align: center;
+  background: #f9fafb;
+}
+
+.page-footer {
+  padding: 24px 30px;
+  text-align: center;
+  font-size: 13px;
+  color: #6b7280;
+  background: #f3f4f6;
+  border-top: 1px solid #e5e7eb;
+}
+
+.page-footer p {
+  margin: 4px 0;
+}
+
+.page-footer a {
+  color: #667eea;
+  text-decoration: none;
+}
+
+.page-footer a:hover {
+  text-decoration: underline;
+}
+
+.error-card {
+  background: white;
+  border-radius: 16px;
+  padding: 60px 40px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+}
+
+.error-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.error-card h2 {
+  color: #dc2626;
+  margin-bottom: 16px;
+}
+
+.error-card p {
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+.help-text {
+  margin-top: 24px;
+  padding: 20px;
+  background: #f3f4f6;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .verification-card {
+    border-radius: 0;
+  }
+
+  .brand-header {
+    padding: 30px 20px;
+  }
+
+  .purpose-section, .trust-section, .consent-section, .action-section {
+    padding: 20px;
+  }
+}

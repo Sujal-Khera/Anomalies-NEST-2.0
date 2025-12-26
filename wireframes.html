@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEST 2.0 Wireframes - Pharmacovigilance Follow-up System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #f5f5f5;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .wireframe-section {
+            background: white;
+            border: 3px solid #1a1a1a;
+            margin-bottom: 60px;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.1);
+        }
+
+        .wireframe-header {
+            background: #1a1a1a;
+            color: white;
+            padding: 20px 30px;
+            border-bottom: 3px solid #1a1a1a;
+        }
+
+        .wireframe-header h2 {
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .wireframe-header .page-number {
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+
+        .wireframe-body {
+            padding: 40px;
+        }
+
+        .screen {
+            border: 2px dashed #999;
+            padding: 30px;
+            margin-bottom: 30px;
+            background: #fafafa;
+            position: relative;
+        }
+
+        .screen-label {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #fafafa;
+            padding: 0 10px;
+            font-weight: 700;
+            font-size: 0.9em;
+            color: #333;
+        }
+
+        .element {
+            border: 2px solid #666;
+            margin: 15px 0;
+            padding: 15px;
+            position: relative;
+            background: white;
+        }
+
+        .element-label {
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: white;
+            padding: 0 8px;
+            font-size: 0.85em;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .element-content {
+            min-height: 30px;
+            color: #333;
+        }
+
+        .logo {
+            height: 50px;
+            border: 2px solid #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            background: white;
+        }
+
+        .button {
+            border: 3px solid #1a1a1a;
+            padding: 15px 30px;
+            display: inline-block;
+            margin: 10px 10px 10px 0;
+            font-weight: 700;
+            background: #1a1a1a;
+            color: white;
+            cursor: pointer;
+        }
+
+        .button.secondary {
+            background: white;
+            color: #1a1a1a;
+        }
+
+        .input-field {
+            border: 2px solid #666;
+            padding: 12px;
+            margin: 8px 0;
+            background: white;
+            font-family: 'Courier New', monospace;
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .checkbox-box {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #666;
+            margin-right: 10px;
+            background: white;
+        }
+
+        .annotation {
+            background: #fff9e6;
+            border-left: 4px solid #ffcc00;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 0.95em;
+            color: #333;
+        }
+
+        .annotation strong {
+            color: #000;
+        }
+
+        .flow-arrow {
+            text-align: center;
+            font-size: 2em;
+            margin: 20px 0;
+            color: #666;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .note-box {
+            background: #e8f4f8;
+            border: 2px solid #0066cc;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>NEST 2.0 Wireframes</h1>
+        <p class="subtitle">Pharmacovigilance Follow-up System • MVP Hackathon Prototype</p>
+
+        <!-- PAGE 1: INVITATION MESSAGE -->
+        <div class="wireframe-section">
+            <div class="wireframe-header">
+                <span class="page-number">Page 1 of 3</span>
+                <h2>Invitation Message (SMS/Email)</h2>
+            </div>
+            <div class="wireframe-body">
+                <div class="screen">
+                    <div class="screen-label">SMS Version</div>
+                    
+                    <div class="element">
+                        <div class="element-label">Sender ID</div>
+                        <div class="element-content">PharmaCo Safety</div>
+                    </div>
+
+                    <div class="element">
+                        <div class="element-label">Message Body</div>
+                        <div class="element-content">
+                            <strong>Follow-up required for REF#case_001</strong><br><br>
+                            We need 2 quick follow-up answers about your previously reported reaction to [Drug Name].<br><br>
+                            Click secure link (expires 72h):<br>
+                            <span style="color: #0066cc; text-decoration: underline;">https://nest.pharma.co/v/abc123xyz</span><br><br>
+                            For help: +91-XXXXXXXXXX
+                        </div>
+                    </div>
+                </div>
+
+                <div class="screen">
+                    <div class="screen-label">Email Version</div>
+                    
+                    <div class="element">
+                        <div class="element-label">From & Subject</div>
+                        <div class="element-content">
+                            <strong>From:</strong> PharmaCo Safety Team &lt;safety@pharmaco.com&gt;<br>
+                            <strong>Subject:</strong> Urgent: Follow-up needed for REF#case_001 - 2 quick confirmations
+                        </div>
+                    </div>
+
+                    <div class="element">
+                        <div class="element-label">Email Body</div>
+                        <div class="element-content">
+                            <div class="logo">PharmaCo Logo</div><br>
+                            
+                            <p><strong>Patient Safety Team</strong></p>
+                            <p>Dear Healthcare Professional / Patient,</p><br>
+                            
+                            <p>We are following up on case <strong>REF#case_001</strong> regarding a reaction to <strong>[Drug Name]</strong> that was reported on [Date].</p><br>
+                            
+                            <p>We need just <strong>2 quick answers</strong> to complete our safety assessment. This will take less than 5 minutes.</p><br>
+                            
+                            <p><strong>What we already know:</strong></p>
+                            <ul style="margin-left: 20px;">
+                                <li>Age: 67 | Drug: X | Hospitalization: Yes</li>
+                            </ul><br>
+                            
+                            <p><strong>What we need from you:</strong></p>
+                            <ul style="margin-left: 20px;">
+                                <li>Outcome details</li>
+                                <li>Onset date</li>
+                            </ul><br>
+                            
+                            <div class="button">Click to Complete Follow-up</div><br>
+                            
+                            <p style="font-size: 0.9em; color: #666;">
+                                This secure link expires in 72 hours.<br>
+                                Link: https://nest.pharma.co/v/abc123xyz<br><br>
+                                Questions? Call our safety desk: +91-XXXXXXXXXX<br>
+                                Available Mon-Fri 9AM-6PM IST
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="annotation">
+                    <strong>Design Notes:</strong> 
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Unique secure token in URL (single-use, expires 72h)</li>
+                        <li>Clear sender identification builds trust</li>
+                        <li>Minimal preview of known data reduces spam perception</li>
+                        <li>Phone number provides verification channel</li>
+                        <li>HCP version includes one-line case summary for quick context</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-arrow">↓</div>
+
+        <!-- PAGE 2: VERIFICATION / LANDING PAGE -->
+        <div class="wireframe-section">
+            <div class="wireframe-header">
+                <span class="page-number">Page 2 of 3</span>
+                <h2>Verification & Landing Page</h2>
+            </div>
+            <div class="wireframe-body">
+                <div class="screen">
+                    <div class="screen-label">Landing Screen (Mobile & Desktop)</div>
+                    
+                    <!-- Header -->
+                    <div class="element">
+                        <div class="element-label">Branded Header</div>
+                        <div class="element-content">
+                            <div class="logo">PharmaCo Logo</div>
+                            <div style="text-align: center; margin-top: 10px;">
+                                <strong style="font-size: 1.2em;">Patient Safety Team</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Case Reference -->
+                    <div class="element">
+                        <div class="element-label">Case Reference</div>
+                        <div class="element-content">
+                            <div style="background: #e8f4f8; padding: 20px; border: 2px solid #0066cc;">
+                                <strong style="font-size: 1.3em;">REF#case_001</strong><br>
+                                <span style="color: #666;">Follow-up for reaction to [Drug Name]</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Purpose Statement -->
+                    <div class="element">
+                        <div class="element-label">Purpose & Context</div>
+                        <div class="element-content">
+                            <h3>Why are we contacting you?</h3>
+                            <p style="margin: 15px 0;">
+                                We are following up on a previously reported adverse reaction. Your responses help us ensure the safe use of medications for everyone. This secure form will take <strong>less than 5 minutes</strong>.
+                            </p>
+                            
+                            <div style="background: #fff9e6; padding: 15px; margin: 15px 0; border-left: 4px solid #ffcc00;">
+                                <strong>What we already know:</strong><br>
+                                <ul style="margin-left: 20px; margin-top: 8px;">
+                                    <li>Patient age: 67</li>
+                                    <li>Drug: Drug X</li>
+                                    <li>Hospitalization: Yes</li>
+                                    <li>Initial report: [Date]</li>
+                                </ul>
+                            </div>
+
+                            <div style="background: #e8f4f8; padding: 15px; margin: 15px 0; border-left: 4px solid #0066cc;">
+                                <strong>What we need from you (2 questions):</strong><br>
+                                <ul style="margin-left: 20px; margin-top: 8px;">
+                                    <li>Outcome details</li>
+                                    <li>Onset date</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Verification & Trust Elements -->
+                    <div class="element">
+                        <div class="element-label">Trust & Verification</div>
+                        <div class="element-content">
+                            <div style="border: 2px solid #4CAF50; padding: 15px; background: #f1f8f4;">
+                                <strong>✓ Secure & Verified</strong><br>
+                                <span style="font-size: 0.9em;">
+                                    This link is unique to your case and expires in 72 hours.
+                                </span>
+                            </div>
+                            
+                            <div style="margin-top: 15px; padding: 15px; background: #f5f5f5; border: 1px solid #ddd;">
+                                <strong>Need to verify this request?</strong><br>
+                                Call our safety desk: <strong>+91-XXXXXXXXXX</strong><br>
+                                <span style="font-size: 0.85em; color: #666;">Mon-Fri 9AM-6PM IST</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Consent -->
+                    <div class="element">
+                        <div class="element-label">Consent</div>
+                        <div class="element-content">
+                            <div class="checkbox">
+                                <div class="checkbox-box"></div>
+                                <span>
+                                    I consent to provide this information to PharmaCo for safety assessment and understand that it will be used in compliance with privacy policies. 
+                                    <a href="#" style="color: #0066cc; text-decoration: underline;">Read full privacy policy</a>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="element">
+                        <div class="element-label">Call to Action</div>
+                        <div class="element-content">
+                            <div class="button">Begin Follow-up (2 questions)</div>
+                            <div class="button secondary">Not now (Save link)</div>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="element">
+                        <div class="element-label">Footer</div>
+                        <div class="element-content" style="font-size: 0.85em; color: #666; text-align: center;">
+                            Your data is encrypted and handled per GDPR/HIPAA standards<br>
+                            © 2025 PharmaCo | <a href="#" style="color: #0066cc;">Privacy</a> | <a href="#" style="color: #0066cc;">Contact</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="annotation">
+                    <strong>UX Notes:</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Trust Signals:</strong> Branded header, case reference, phone verification, security badge</li>
+                        <li><strong>Transparency:</strong> Shows what we know vs. what we need</li>
+                        <li><strong>Low friction:</strong> Clear "2 questions" sets expectations</li>
+                        <li><strong>Consent:</strong> Required checkbox before proceeding</li>
+                        <li><strong>Responsive:</strong> Single column for mobile, centered max-width for desktop</li>
+                        <li><strong>Save & Resume:</strong> Secondary button allows return later</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-arrow">↓</div>
+
+        <!-- PAGE 3: CONDITIONAL QUESTIONNAIRE -->
+        <div class="wireframe-section">
+            <div class="wireframe-header">
+                <span class="page-number">Page 3 of 3</span>
+                <h2>Conditional Questionnaire (1-2 Screens)</h2>
+            </div>
+            <div class="wireframe-body">
+                <!-- Screen 1: Patient Version -->
+                <div class="screen">
+                    <div class="screen-label">Screen 3a: Patient Version - Question 1</div>
+                    
+                    <!-- Progress -->
+                    <div class="element">
+                        <div class="element-label">Progress Indicator</div>
+                        <div class="element-content">
+                            <div style="background: #e0e0e0; height: 8px; border-radius: 4px; position: relative;">
+                                <div style="background: #4CAF50; height: 8px; width: 50%; border-radius: 4px;"></div>
+                            </div>
+                            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                                Question 1 of 2 • Case REF#case_001
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 1 -->
+                    <div class="element">
+                        <div class="element-label">Question Block</div>
+                        <div class="element-content">
+                            <div style="margin-bottom: 20px;">
+                                <strong style="font-size: 1.2em;">1. When did you first notice the reaction?</strong>
+                                <span style="display: inline-block; margin-left: 10px; color: #ff0000;">*</span>
+                                
+                                <div style="background: #f5f5f5; padding: 12px; margin: 10px 0; border-left: 3px solid #666; font-size: 0.9em;">
+                                    💡 <strong>Why we ask:</strong> The timing helps us understand if the reaction is related to the medication.
+                                </div>
+                            </div>
+
+                            <label style="display: block; margin-bottom: 8px; font-weight: 700;">
+                                Onset Date
+                            </label>
+                            <input type="date" class="input-field" style="width: 100%; max-width: 300px;" placeholder="Select date">
+                            
+                            <div style="font-size: 0.85em; color: #666; margin-top: 5px;">
+                                Select the date when symptoms began
+                            </div>
+
+                            <div class="note-box" style="margin-top: 15px; display: none;" id="validation-note">
+                                <strong>⚠️ Validation:</strong> Date cannot be in the future
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="element">
+                        <div class="element-label">Navigation</div>
+                        <div class="element-content">
+                            <div class="button">Next Question →</div>
+                            <div class="button secondary">Save & Exit</div>
+                            
+                            <div style="margin-top: 15px; font-size: 0.85em; color: #666;">
+                                Your progress is automatically saved. You can return anytime using your link.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Screen 2: Patient Version - Question 2 -->
+                <div class="screen">
+                    <div class="screen-label">Screen 3b: Patient Version - Question 2</div>
+                    
+                    <!-- Progress -->
+                    <div class="element">
+                        <div class="element-label">Progress Indicator</div>
+                        <div class="element-content">
+                            <div style="background: #e0e0e0; height: 8px; border-radius: 4px; position: relative;">
+                                <div style="background: #4CAF50; height: 8px; width: 100%; border-radius: 4px;"></div>
+                            </div>
+                            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                                Question 2 of 2 • Case REF#case_001
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="element">
+                        <div class="element-label">Question Block</div>
+                        <div class="element-content">
+                            <div style="margin-bottom: 20px;">
+                                <strong style="font-size: 1.2em;">2. What was the outcome?</strong>
+                                <span style="display: inline-block; margin-left: 10px; color: #ff0000;">*</span>
+                                
+                                <div style="background: #f5f5f5; padding: 12px; margin: 10px 0; border-left: 3px solid #666; font-size: 0.9em;">
+                                    💡 <strong>Why we ask:</strong> Understanding how the reaction resolved helps us assess severity.
+                                </div>
+                            </div>
+
+                            <label style="display: block; margin-bottom: 12px; font-weight: 700;">
+                                Select the outcome:
+                            </label>
+                            
+                            <div style="margin: 10px 0;">
+                                <label style="display: block; padding: 15px; border: 2px solid #ddd; margin-bottom: 10px; cursor: pointer; background: white;">
+                                    <input type="radio" name="outcome" style="margin-right: 10px;">
+                                    <strong>Recovered completely</strong><br>
+                                    <span style="font-size: 0.85em; color: #666; margin-left: 28px;">No lasting effects</span>
+                                </label>
+
+                                <label style="display: block; padding: 15px; border: 2px solid #ddd; margin-bottom: 10px; cursor: pointer; background: white;">
+                                    <input type="radio" name="outcome" style="margin-right: 10px;">
+                                    <strong>Recovering</strong><br>
+                                    <span style="font-size: 0.85em; color: #666; margin-left: 28px;">Getting better but not fully recovered</span>
+                                </label>
+
+                                <label style="display: block; padding: 15px; border: 2px solid #ddd; margin-bottom: 10px; cursor: pointer; background: white;">
+                                    <input type="radio" name="outcome" style="margin-right: 10px;">
+                                    <strong>Not recovered</strong><br>
+                                    <span style="font-size: 0.85em; color: #666; margin-left: 28px;">Symptoms ongoing</span>
+                                </label>
+
+                                <label style="display: block; padding: 15px; border: 2px solid #ddd; margin-bottom: 10px; cursor: pointer; background: white;">
+                                    <input type="radio" name="outcome" style="margin-right: 10px;">
+                                    <strong>Recovered with lasting effects</strong><br>
+                                    <span style="font-size: 0.85em; color: #666; margin-left: 28px;">Some permanent changes</span>
+                                </label>
+
+                                <label style="display: block; padding: 15px; border: 2px solid #ddd; margin-bottom: 10px; cursor: pointer; background: white;">
+                                    <input type="radio" name="outcome" style="margin-right: 10px;">
+                                    <strong>Unknown</strong>
+                                </label>
+                            </div>
+
+                            <label style="display: block; margin: 20px 0 8px 0; font-weight: 700;">
+                                Additional details (optional):
+                            </label>
+                            <textarea class="input-field" style="width: 100%; min-height: 100px; font-family: inherit;" placeholder="Please provide any additional information about the outcome..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="element">
+                        <div class="element-label">Navigation & Submit</div>
+                        <div class="element-content">
+                            <div class="button">← Previous Question</div>
+                            <div class="button" style="background: #4CAF50; border-color: #4CAF50;">Submit Follow-up ✓</div>
+                            <div class="button secondary">Save & Exit</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Screen 3: HCP Version (Condensed) -->
+                <div class="screen">
+                    <div class="screen-label">Screen 3c: HCP Version - Ultra-Short (All in one)</div>
+                    
+                    <!-- Progress -->
+                    <div class="element">
+                        <div class="element-label">Case Summary</div>
+                        <div class="element-content">
+                            <div style="background: #e8f4f8; padding: 15px; border: 2px solid #0066cc;">
+                                <strong>REF#case_002</strong> | Patient age: 34 | Drug Y<br>
+                                <span style="font-size: 0.9em; color: #666;">Initial report: [Date]</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prefilled Confirmation -->
+                    <div class="element">
+                        <div class="element-label">Prefilled Data Confirmation</div>
+                        <div class="element-content">
+                            <strong style="font-size: 1.1em; margin-bottom: 15px; display: block;">Please confirm the following:</strong>
+
+                            <div style="background: #f5f5f5; padding: 15px; margin: 10px 0; border: 1px solid #ddd;">
+                                <div class="checkbox">
+                                    <div class="checkbox-box"></div>
+                                    <div>
+                                        <strong>Age confirmed:</strong> 34 years<br>
+                                        <span style="font-size: 0.85em; color: #666;">Click to confirm or edit if incorrect</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="background: #f5f5f5; padding: 15px; margin: 10px 0; border: 1px solid #ddd;">
+                                <div class="checkbox">
+                                    <div class="checkbox-box"></div>
+                                    <div>
+                                        <strong>Drug confirmed:</strong> Drug Y<br>
+                                        <span style="font-size: 0.85em; color: #666;">Click to confirm or edit if incorrect</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Missing Field -->
+                    <div class="element">
+                        <div class="element-label">Missing Information</div>
+                        <div class="element-content">
+                            <div style="margin-bottom: 20px;">
+                                <strong style="font-size: 1.1em;">Missing information:</strong>
+                                <span style="display: inline-block; margin-left: 10px; color: #ff0000;">*</span>
+                            </div>
+
+                            <label style="display: block; margin-bottom: 8px; font-weight: 700;">
+                                Dose administered:
+                            </label>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <input type="text" class="input-field" style="flex: 1; min-width: 150px;" placeholder="Amount">
+                                <select class="input-field" style="flex: 1; min-width: 120px;">
+                                    <option>mg</option>
+                                    <option>g</option>
+                                    <option>mL</option>
+                                    <option>tablets</option>
+                                </select>
+                            </div>
+
+                            <label style="display: block; margin: 15px 0 8px 0; font-weight: 700;">
+                                Concomitant medications (optional):
+                            </label>
+                            <textarea class="input-field" style="width: 100%; min-height: 80px; font-family: inherit;" placeholder="List any other medications the patient was taking..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Quick Submit -->
+                    <div class="element">
+                        <div class="element-label">Submit</div>
+                        <div class="element-content">
+                            <div class="button" style="background: #4CAF50; border-color: #4CAF50;">Submit ✓ (Est. 60 seconds)</div>
+                            <div class="button secondary">Save & Exit</div>
+                            
+                            <div style="margin-top: 15px; padding: 15px; background: #f5f5f5; border-left: 3px solid #666; font-size: 0.85em;">
+                                <strong>Auto-save enabled.</strong> Your responses are being saved in real-time.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confirmation Screen -->
+                <div class="screen">
+                    <div class="screen-label">Screen 3d: Submission Confirmation</div>
+                    
+                    <div class="element">
+                        <div class="element-label">Success Message</div>
+                        <div class="element-content" style="text-align: center;">
+                            <div style="font-size: 4em; color: #4CAF50;">✓</div>
+                            <h2 style="margin: 20px 0;">Thank You!</h2>
+                            <p style="font-size: 1.1em; margin: 15px 0;">
+                                Your follow-up has been submitted successfully.
+                            </p>
+                            
+                            <div style="background: #e8f4f8; padding: 20px; margin: 25px 0; border: 2px solid #0066cc;">
+                                <strong>Submission Details</strong><br>
+                                <div style="margin-top: 10px; text-align: left; font-size: 0.95em;">
+                                    Case Reference: <strong>REF#case_001</strong><br>
+                                    Submitted: <strong>[Timestamp]</strong><br>
+                                    Confirmation ID: <strong>CONF-12345-ABCDE</strong>
+                                </div>
+                            </div>
+
+                            <div style="background: #fff9e6; padding: 15px; margin: 15px 0; border-left: 4px solid #ffcc00; text-align: left;">
+                                <strong>What happens next?</strong><br>
+                                <p style="margin-top: 8px; font-size: 0.95em;">
+                                    Our safety team will review your information. If we need any clarification, we will contact you within 2-3 business days.
+                                </p>
+                            </div>
+
+                            <div class="button secondary">Download Receipt (PDF)</div>
+                            
+                            <div style="margin-top: 25px; font-size: 0.85em; color: #666;">
+                                Questions? Contact our safety desk: +91-XXXXXXXXXX
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="annotation">
+                    <strong>Key Features Illustrated:</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Conditional Logic:</strong> Only asks missing fields (outcome, onset_date for patient)</li>
+                        <li><strong>Role-Specific:</strong> Patient gets simple explanations; HCP gets prefilled confirmations</li>
+                        <li><strong>Progress Tracking:</strong> Clear indication of questions remaining</li>
+                        <li><strong>Real-time Validation:</strong> Date checks, required field markers</li>
+                        <li><strong>Save & Resume:</strong> Auto-save with option to exit and return</li>
+                        <li><strong>Plain Language:</strong> Tooltips explain why each question matters</li>
+                        <li><strong>Fast HCP Flow:</strong> Checkboxes for confirmation + minimal text entry = <60 seconds</li>
+                        <li><strong>Submission Receipt:</strong> Audit token for user's records</li>
+                    </ul>
+                </div>
+
+                <div class="note-box">
+                    <strong>Technical Implementation Notes:</strong><br>
+                    <ul style="margin-left: 20px; margin-top: 8px;">
+                        <li>Backend provides case data via <code>/cases/:token</code> endpoint</li>
+                        <li>Frontend renders only questions for fields in <code>missing_fields</code> array</li>
+                        <li>POST to <code>/submit</code> with case_id, responses, timestamp</li>
+                        <li>Form state stored in localStorage for resume capability</li>
+                        <li>Validation rules applied client-side with server-side backup</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Architecture Summary -->
+        <div class="wireframe-section" style="border-color: #0066cc;">
+            <div class="wireframe-header" style="background: #0066cc;">
+                <h2>Technical Architecture Summary</h2>
+            </div>
+            <div class="wireframe-body">
+                <div class="grid-2">
+                    <div>
+                        <h3>Backend Endpoints</h3>
+                        <div class="note-box">
+                            <strong>GET /api/cases</strong><br>
+                            Returns all 8 synthetic cases as JSON array<br><br>
+                            
+                            <strong>GET /api/cases/:token</strong><br>
+                            Returns specific case data for verification page<br><br>
+                            
+                            <strong>POST /api/submit</strong><br>
+                            Accepts: {case_id, responses, metadata}<br>
+                            Returns: {success: true, timestamp, confirmation_id}
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3>Frontend Stack</h3>
+                        <div class="note-box">
+                            <strong>Pages:</strong><br>
+                            • /verify/:token - Landing/verification<br>
+                            • /questionnaire/:token - Dynamic form<br>
+                            • /confirmation - Success page<br><br>
+                            
+                            <strong>Key Components:</strong><br>
+                            • CaseVerification.jsx<br>
+                            • ConditionalQuestion.jsx<br>
+                            • ProgressBar.jsx<br>
+                            • ValidationFeedback.jsx
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3>Data Flow</h3>
+                    <div style="background: #f5f5f5; padding: 20px; border: 2px dashed #999; font-family: 'Courier New', monospace; font-size: 0.9em;">
+                        1. User clicks link → Frontend fetches /api/cases/:token<br>
+                        2. Verification page displays case context + consent<br>
+                        3. User consents → Questionnaire renders only missing_fields<br>
+                        4. Each answer validated real-time (client-side)<br>
+                        5. Auto-save to localStorage every 5 seconds<br>
+                        6. Submit → POST /api/submit → Confirmation page<br>
+                        7. Backend logs submission, updates case status
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

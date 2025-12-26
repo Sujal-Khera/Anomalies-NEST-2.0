@@ -1,0 +1,156 @@
+.conditional-question {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.question-header h2 {
+  font-size: 24px;
+  color: #1f2937;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.required {
+  color: #dc2626;
+  margin-left: 4px;
+}
+
+.tooltip-box {
+  background: #f0f4ff;
+  border-left: 4px solid #667eea;
+  padding: 16px;
+  margin-bottom: 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #4b5563;
+}
+
+.tooltip-icon {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.question-body {
+  margin-top: 20px;
+}
+
+.input-wrapper {
+  margin-bottom: 12px;
+}
+
+.field-hint {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 8px;
+}
+
+/* Radio options */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: flex-start;
+  padding: 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.radio-option:hover {
+  border-color: #667eea;
+  background: #f9fafb;
+}
+
+.radio-option input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.radio-option input[type="radio"]:checked + .radio-content {
+  color: #667eea;
+}
+
+.radio-content strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.sublabel {
+  display: block;
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: normal;
+}
+
+.additional-text {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.additional-text label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #374151;
+}
+
+/* Dose input */
+.dose-input {
+  display: flex;
+  gap: 12px;
+}
+
+.dose-input .input-field {
+  flex: 1;
+}
+
+.unit-select {
+  flex: 0 0 120px;
+}
+
+/* Number input */
+.number-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.number-input .input-field {
+  max-width: 200px;
+}
+
+.unit-label {
+  font-weight: 600;
+  color: #374151;
+}
+
+@media (max-width: 768px) {
+  .dose-input {
+    flex-direction: column;
+  }
+
+  .unit-select {
+    flex: 1;
+  }
+}
